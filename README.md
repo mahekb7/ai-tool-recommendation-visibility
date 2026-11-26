@@ -17,6 +17,23 @@ Data: 2,039,141 eligible English exchanges from WildChat-4.8M (April 2023 to Jul
 | How often does a request produce a named tool? | Only 24.4% of recommendation-seeking exchanges. |
 | Does visibility follow search interest? | Weakly and unevenly: median same-month correlation 0.19; one tool above 0.5. Stronger for niche products (Canva, FLUX, Llama), absent or negative for category-defining names (ChatGPT, Claude, Perplexity). |
 
+## The results at a glance
+
+![Monthly prevalence of recommendation-seeking](results/figures/fig1_prevalence.png)
+
+![Tool visibility concentration](results/figures/fig2_concentration.png)
+
+![Chatbot visibility vs Google search interest](results/figures/fig3_visibility_vs_search.png)
+
+![Intent mix over time](results/figures/fig4_intent_mix.png)
+
+## What this means for marketers
+
+- **Search data alone will not tell a brand where it stands in chatbot answers.** Correspondence between the two is weak, and near zero for category-defining names such as ChatGPT, so monitoring one does not stand in for monitoring the other.
+- **Chatbot visibility is concentrated.** A handful of established tools receive most of it, so for a newer provider the practical question is displacing incumbents, not entering an open field.
+- **The question is shifting towards comparison.** As a share of requests, comparison and discovery grew in 2025, so how a product is positioned against named rivals matters more than whether it is mentioned at all.
+- **Visibility is an opportunity to be encountered.** The data does not show that anyone noticed or adopted a tool, so spending justified by assumed adoption would go beyond this evidence.
+
 **What this does not show.** Visibility means a tool was surfaced to a user. It is not awareness, adoption or demand, and no chatbot user is linked to any searcher. The comparison with search is aggregate and descriptive, not causal.
 
 ## What is in this repository
@@ -27,8 +44,10 @@ Data: 2,039,141 eligible English exchanges from WildChat-4.8M (April 2023 to Jul
 | `src/tool_dictionary.py` | The 59-entry canonical tool dictionary and the six contextual gates, ported from the dissertation appendix. |
 | `src/tool_matcher.py` | Alias matching with gates, counting each tool once per exchange. |
 | `src/reproduce_headline_results.py` | Recomputes the headline results from the workbook and checks them against the dissertation. |
+| `src/make_figures.py` | Regenerates the four figures above from the workbook. |
 | `results/reproduction_check.md` | Output of that check: 26 of 26 reported figures reproduced. |
 | `results/within_tool_correlations.csv` | Per-tool Pearson, Spearman and lead/lag coefficients. |
+| `results/figures/` | The four README figures. |
 | `docs/method.md` | Method summary, definitions and reimplementation notes. |
 | `tests/` | Tests for the dictionary matcher. |
 
@@ -37,6 +56,7 @@ Data: 2,039,141 eligible English exchanges from WildChat-4.8M (April 2023 to Jul
 ```bash
 pip install -r requirements.txt
 python src/reproduce_headline_results.py data/dissertation_validated_production_results_v01.xlsx
+python src/make_figures.py data/dissertation_validated_production_results_v01.xlsx
 python tests/test_tool_matcher.py
 ```
 
